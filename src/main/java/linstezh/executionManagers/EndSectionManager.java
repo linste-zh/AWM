@@ -71,4 +71,8 @@ public class EndSectionManager implements SectionManager {
     public void concludeSection(){
         manager.nextSection();
     }
+
+    public RootController getRootController(){
+        return rootController;
+    }
 }

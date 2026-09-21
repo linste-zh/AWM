@@ -241,5 +241,9 @@ public class ExpSectionManager implements SectionManager {
         }
     }
 
+    public RootController getRootController(){
+        return rootController;
+    }
+
 }
 

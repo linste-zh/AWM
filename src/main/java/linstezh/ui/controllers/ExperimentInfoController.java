@@ -31,7 +31,7 @@ public class ExperimentInfoController {
         contentVBox.widthProperty().addListener((obs, old, val) ->
                 infoText.setPrefWidth(val.doubleValue()));
         contentVBox.heightProperty().addListener((obs, old, val) ->
-                infoText.setPrefHeight(val.doubleValue() * 0.6));
+                infoText.setPrefHeight(val.doubleValue() * 0.7));
     }
 
     public void init(InfoItemAdapter item, ExpSectionManager manager){

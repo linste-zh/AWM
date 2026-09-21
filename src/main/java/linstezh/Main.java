@@ -13,7 +13,7 @@ public class Main{
         db.initTables();
         List<Experiment> allExperiments = db.getAllExperiments();
 
-        Experiment currentExperiment = db.loadExperiment(allExperiments.getFirst());
+        Experiment currentExperiment = db.loadExperiment(allExperiments.getLast());
         System.out.println(currentExperiment);
 
 

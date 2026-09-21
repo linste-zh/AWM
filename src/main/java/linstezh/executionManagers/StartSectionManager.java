@@ -76,4 +76,8 @@ public class StartSectionManager implements SectionManager {
         manager.nextSection();
     }
 
+    public RootController getRootController(){
+        return rootController;
+    }
+
 }

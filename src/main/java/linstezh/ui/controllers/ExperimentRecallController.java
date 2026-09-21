@@ -36,7 +36,7 @@ public class ExperimentRecallController {
         for (int i = 0; i < items.size(); i++) {
             Label label = new Label();
             label.setId(Integer.toString(items.get(i).getItemID()));
-            label.setText("Chunk " + (i+1) + ": ");
+            label.setText((i+1) + ": ");
             GridPane.setConstraints(label, 0, i);
             grid.getChildren().add(label);
 
@@ -63,7 +63,7 @@ public class ExperimentRecallController {
             if(item.readUserMemoryChunk().isBlank()){
                 Alert a = new Alert(Alert.AlertType.CONFIRMATION);
                 a.setTitle("Empty items");
-                a.setContentText("For some item(s), not chunk was reported. Do you want to continue anyway?");
+                a.setContentText("For some item(s), nothing was reported. Do you want to continue anyway?");
 
                 Optional<ButtonType> closeResponse = a.showAndWait();
                 if (!ButtonType.OK.equals(closeResponse.get())) {

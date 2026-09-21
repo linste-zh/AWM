@@ -23,15 +23,18 @@ public class ImageDistractorController {
     public void initialize() {
         contentVBox.maxHeightProperty().bind(contentArea.heightProperty());
         contentVBox.maxWidthProperty().bind(contentArea.widthProperty());
-
-        distractorImage.fitWidthProperty().bind(contentVBox.widthProperty().multiply(0.9));
-        distractorImage.fitHeightProperty().bind(contentVBox.heightProperty().multiply(0.9));
     }
 
     public void init(ImageDistractorItemAdapter item, ExpSectionManager manager){
         this.item = item;
         this.manager = manager;
+        RootController controller = manager.getRootController();
+
+        distractorImage.fitWidthProperty().bind(controller.contentWidthProperty().multiply(0.9));
+        distractorImage.fitHeightProperty().bind(controller.contentHeightProperty().multiply(0.9));
+
         distractorImage.setImage(new Image(item.readDisplayImage()));
     }
 
 }
+

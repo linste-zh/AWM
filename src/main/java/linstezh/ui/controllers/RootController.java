@@ -1,5 +1,6 @@
 package linstezh.ui.controllers;
 
+import javafx.beans.property.ReadOnlyDoubleProperty;
 import javafx.fxml.FXML;
 import javafx.scene.Parent;
 import javafx.scene.control.ScrollPane;
@@ -26,6 +27,9 @@ public class RootController {
     @FXML
     public void initialize() {
         mainArea.minHeightProperty().bind(scrollPane.heightProperty().subtract(2));
+        mainArea.maxHeightProperty().bind(scrollPane.heightProperty().subtract(2));
+        mainArea.minWidthProperty().bind(scrollPane.widthProperty());
+        mainArea.maxWidthProperty().bind(scrollPane.widthProperty());
     }
 
     /*public HeaderController getHeader() {
@@ -41,8 +45,18 @@ public class RootController {
         mainArea.getChildren().setAll(content);
         if (content instanceof Region r) {
             r.prefWidthProperty().bind(mainArea.widthProperty());
+            r.maxWidthProperty().bind(mainArea.widthProperty());
+            r.minWidthProperty().bind(mainArea.widthProperty());
         }
         FXMLUtilities.applyProperties(root);
+    }
+
+    public ReadOnlyDoubleProperty contentWidthProperty() {
+        return scrollPane.widthProperty();
+    }
+
+    public ReadOnlyDoubleProperty contentHeightProperty() {
+        return scrollPane.heightProperty();
     }
 
 }
