@@ -30,9 +30,9 @@ public class ExperimentItemDAO implements DAO{
     public ExperimentItemDBO getByItemID(int itemID) throws SQLException {
         List<ExperimentItemDBO> allExpItems = experimentItemDao.queryForEq("baseItemID", itemID);
         if(allExpItems.isEmpty()){
-            throw new databaseIdException("BaseID not found");
+            throw new databaseIdException("BaseID not found: " + itemID);
         }else if(allExpItems.size() > 1){
-            throw new databaseIdException("BaseID not unique");
+            throw new databaseIdException("BaseID not unique: " + itemID);
         }else{
             return allExpItems.getFirst();
         }
