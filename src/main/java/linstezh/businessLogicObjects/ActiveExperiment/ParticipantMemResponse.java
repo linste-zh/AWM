@@ -6,13 +6,13 @@ public class ParticipantMemResponse {
     private ExperimentItem item;
     private Participant participant;
     private String providedChunk;
-    private int memorisationScore;
+    private Integer memorisationScore;
 
     public ParticipantMemResponse(ExperimentItem item, Participant participant, String response){
         this.item = item;
         this.participant = participant;
         this.providedChunk = response;
-        this.memorisationScore = 0;
+        //this.memorisationScore = 0;
     }
 
     public ExperimentItem getItem() {
@@ -39,7 +39,7 @@ public class ParticipantMemResponse {
         this.providedChunk = providedChunk;
     }
 
-    public int getMemorisationScore() {
+    public Integer getMemorisationScore() {
         return memorisationScore;
     }
 
