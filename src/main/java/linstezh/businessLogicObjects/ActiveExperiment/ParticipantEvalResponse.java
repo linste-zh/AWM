@@ -8,8 +8,6 @@ public class ParticipantEvalResponse {
     private String providedEvaluation;
     private int evalScore;
 
-    public ParticipantEvalResponse(){}
-
     public ParticipantEvalResponse(ExperimentItem item, Participant participant, String eval){
         this.item = item;
         this.participant = participant;
@@ -48,13 +46,7 @@ public class ParticipantEvalResponse {
         this.evalScore = evalScore;
     }
 
-    public int calculateEvalScore(){
-        if(this.providedEvaluation == item.getCorrectEvaluation()){
-            this.evalScore = 1;
-        }else{
-            this.evalScore = 0;
-        }
-
-        return this.evalScore;
+    public int calculateEvalScore() {
+        return providedEvaluation == item.getCorrectEvaluation() ? 1 : 0;
     }
 }

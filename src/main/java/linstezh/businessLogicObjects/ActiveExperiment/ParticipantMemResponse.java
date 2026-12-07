@@ -8,8 +8,6 @@ public class ParticipantMemResponse {
     private String providedChunk;
     private int memorisationScore;
 
-    public ParticipantMemResponse(){}
-
     public ParticipantMemResponse(ExperimentItem item, Participant participant, String response){
         this.item = item;
         this.participant = participant;
