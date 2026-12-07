@@ -1,7 +1,7 @@
-package linstezh.logic.Experiment;
+package linstezh.businessLogicObjects.Experiment;
 
-import linstezh.logic.Section.SectionInterface;
-import linstezh.logic.Section.SectionTypes;
+import linstezh.businessLogicObjects.Section.SectionInterface;
+import linstezh.businessLogicObjects.Section.SectionTypes;
 
 import java.io.File;
 import java.util.ArrayList;

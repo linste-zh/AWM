@@ -1,6 +1,6 @@
-package linstezh.logic.ActiveExperiment;
+package linstezh.businessLogicObjects.ActiveExperiment;
 
-import linstezh.logic.Item.ExperimentItem;
+import linstezh.businessLogicObjects.Item.ExperimentItem;
 
 public class ParticipantEvalResponse {
     private ExperimentItem item;

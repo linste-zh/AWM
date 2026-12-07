@@ -1,6 +1,6 @@
-package linstezh.logic.Item;
+package linstezh.businessLogicObjects.Item;
 
-import linstezh.logic.Section.Section;
+import linstezh.businessLogicObjects.Section.Section;
 
 import java.util.Date;
 

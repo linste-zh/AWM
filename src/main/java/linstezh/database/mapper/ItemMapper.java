@@ -1,9 +1,9 @@
 package linstezh.database.mapper;
 
 import linstezh.database.dbo.ItemDBO;
-import linstezh.logic.Item.Item;
-import linstezh.logic.Item.ItemInterface;
-import linstezh.logic.Section.Section;
+import linstezh.businessLogicObjects.Item.Item;
+import linstezh.businessLogicObjects.Item.ItemInterface;
+import linstezh.businessLogicObjects.Section.Section;
 
 public class ItemMapper {
     public static ItemDBO toDBO(ItemInterface item){

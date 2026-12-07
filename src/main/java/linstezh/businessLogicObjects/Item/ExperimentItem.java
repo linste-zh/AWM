@@ -1,7 +1,7 @@
-package linstezh.logic.Item;
+package linstezh.businessLogicObjects.Item;
 
 
-import linstezh.logic.Section.Section;
+import linstezh.businessLogicObjects.Section.Section;
 
 public class ExperimentItem extends Item {
     private int id;
@@ -9,7 +9,7 @@ public class ExperimentItem extends Item {
     private String memoryChunk;
     private String correctEvaluation;
 
-    public ExperimentItem(){};
+    public ExperimentItem(){}
 
     public ExperimentItem(Item baseItem){
         super(baseItem.getID(), baseItem.getSection(), baseItem.getType(), baseItem.getPosition(), baseItem.getDisplayText(), baseItem.getAffectiveValue());

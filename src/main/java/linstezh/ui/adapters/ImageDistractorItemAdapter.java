@@ -1,6 +1,6 @@
 package linstezh.ui.adapters;
 
-import linstezh.logic.Item.ItemInterface;
+import linstezh.businessLogicObjects.Item.ItemInterface;
 
 import java.io.FileInputStream;
 import java.io.FileNotFoundException;

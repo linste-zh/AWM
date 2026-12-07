@@ -1,6 +1,6 @@
 package linstezh.ui.adapters;
 
-import linstezh.logic.Item.ItemInterface;
+import linstezh.businessLogicObjects.Item.ItemInterface;
 
 public class InfoItemAdapter {
     private final ItemInterface baseItem;

@@ -1,4 +1,4 @@
-package linstezh.logic.Section;
+package linstezh.businessLogicObjects.Section;
 
 public enum SectionTypes {
     START,

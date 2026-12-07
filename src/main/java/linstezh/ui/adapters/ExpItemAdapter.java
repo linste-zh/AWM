@@ -1,6 +1,6 @@
 package linstezh.ui.adapters;
 
-import linstezh.logic.Item.ExperimentItem;
+import linstezh.businessLogicObjects.Item.ExperimentItem;
 
 public class ExpItemAdapter {
     private final ExperimentItem baseItem;

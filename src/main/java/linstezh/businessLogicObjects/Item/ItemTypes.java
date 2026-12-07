@@ -1,4 +1,4 @@
-package linstezh.logic.Item;
+package linstezh.businessLogicObjects.Item;
 
 public enum ItemTypes {
     INFORMATION,

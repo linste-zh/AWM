@@ -17,10 +17,10 @@ module linstezh {
     opens linstezh.database.dbo;
     opens linstezh.database.dao;
     opens linstezh.database.mapper;
-    opens linstezh.logic.Item;
-    opens linstezh.logic.Section;
-    opens linstezh.logic.Experiment;
-    opens linstezh.logic.ActiveExperiment;
+    opens linstezh.businessLogicObjects.Item;
+    opens linstezh.businessLogicObjects.Section;
+    opens linstezh.businessLogicObjects.Experiment;
+    opens linstezh.businessLogicObjects.ActiveExperiment;
     opens linstezh.ui.adapters;
     opens linstezh.ui.controllers;
     opens linstezh.executionManagers;

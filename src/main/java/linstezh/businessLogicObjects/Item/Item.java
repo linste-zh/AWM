@@ -1,6 +1,6 @@
-package linstezh.logic.Item;
+package linstezh.businessLogicObjects.Item;
 
-import linstezh.logic.Section.Section;
+import linstezh.businessLogicObjects.Section.Section;
 
 import java.util.Date;
 
@@ -13,7 +13,7 @@ public class Item implements ItemInterface, Comparable<ItemInterface> {
     private String affectiveValue;
     private Date displayDate;
 
-    public Item(){};
+    public Item(){}
 
     public Item(int id, Section section, ItemTypes type, int position, String displayText, String affectiveValue){
         this.id = id;

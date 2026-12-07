@@ -1,6 +1,6 @@
-package linstezh.logic.Section;
+package linstezh.businessLogicObjects.Section;
 
-import linstezh.logic.Item.ItemInterface;
+import linstezh.businessLogicObjects.Item.ItemInterface;
 
 import java.util.List;
 

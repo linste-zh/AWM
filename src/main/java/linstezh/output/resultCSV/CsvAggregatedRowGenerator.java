@@ -1,11 +1,11 @@
 package linstezh.output.resultCSV;
 
-import linstezh.logic.ActiveExperiment.ParticipantEvalResponse;
-import linstezh.logic.ActiveExperiment.ParticipantMemResponse;
-import linstezh.logic.Item.ExperimentItem;
-import linstezh.logic.Item.ItemInterface;
-import linstezh.logic.Item.ItemTypes;
-import linstezh.logic.Section.SectionInterface;
+import linstezh.businessLogicObjects.ActiveExperiment.ParticipantEvalResponse;
+import linstezh.businessLogicObjects.ActiveExperiment.ParticipantMemResponse;
+import linstezh.businessLogicObjects.Item.ExperimentItem;
+import linstezh.businessLogicObjects.Item.ItemInterface;
+import linstezh.businessLogicObjects.Item.ItemTypes;
+import linstezh.businessLogicObjects.Section.SectionInterface;
 
 import java.util.List;
 
