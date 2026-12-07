@@ -6,7 +6,7 @@ public class ParticipantEvalResponse {
     private ExperimentItem item;
     private Participant participant;
     private String providedEvaluation;
-    private int evalScore;
+    private Integer evalScore;
 
     public ParticipantEvalResponse(ExperimentItem item, Participant participant, String eval){
         this.item = item;
@@ -38,7 +38,7 @@ public class ParticipantEvalResponse {
         this.providedEvaluation = providedEvaluation;
     }
 
-    public int getEvalScore() {
+    public Integer getEvalScore() {
         return evalScore;
     }
 
