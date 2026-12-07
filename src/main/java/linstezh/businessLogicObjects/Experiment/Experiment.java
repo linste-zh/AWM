@@ -4,6 +4,10 @@ import linstezh.businessLogicObjects.Section.SectionInterface;
 import linstezh.businessLogicObjects.Section.SectionTypes;
 
 import java.io.File;
+import java.io.IOException;
+import java.nio.file.FileAlreadyExistsException;
+import java.nio.file.Files;
+import java.nio.file.Path;
 import java.util.ArrayList;
 import java.util.Collections;
 import java.util.List;
@@ -21,7 +25,6 @@ public class Experiment {
     public Experiment(int id, String name){
         this.id = id;
         this.name = name;
-        this.expDirPath = createExpDir();
     }
 
     public int getID() {
@@ -72,6 +75,10 @@ public class Experiment {
                 .collect(Collectors.toList());
     }
 
+    public void setExpDirPath(String dirPath){
+        this.expDirPath = dirPath;
+    }
+
     public String getExpDirPath(){
         if (expDirPath == null){
             expDirPath = createExpDir();
@@ -83,32 +90,28 @@ public class Experiment {
     private String createExpDir(){
         String basePath = System.getProperty("user.home") + File.separator + "Documents" + File.separator + "AWM_Experiments"; //todo: not generalisable, find proper approach!
 
-        String directoryPath = basePath + File.separator + name;
-        File directory = new File(directoryPath);
+        String dir = basePath + File.separator + name;
+        Path dirPath = Path.of(dir);
 
-        System.out.println(directoryPath);
-
-        if (!directory.exists()) {
-            if (directory.mkdirs()) {
-                System.out.println("Directory created successfully.");
-            } else {
-                throw new Error("Failed to create directory.");
-            }
-        } else {
-            System.out.println("Directory already exists.");
+        try{
+            Files.createDirectory(dirPath);
+        }catch(FileAlreadyExistsException e){
+            return dir;
+        }catch (IOException e) {
+            throw new RuntimeException(e);
         }
 
-        return directoryPath;
+        return dir;
     }
 
     @Override
     public String toString(){
         StringBuilder string = new StringBuilder();
-        string.append(this.name + "(" + this.id + ")\n");
-        string.append("*".repeat(10) + "\n");
+        string.append(this.name).append("(").append(this.id).append(")\n")
+                .append("*".repeat(10)).append("\n");
         for(SectionInterface section : this.sections){
-            string.append(section + "\n");
-            string.append("-".repeat(10) + "\n");
+            string.append(section).append("\n")
+                    .append("-".repeat(10)).append("\n");
         }
 
         return string.toString();
