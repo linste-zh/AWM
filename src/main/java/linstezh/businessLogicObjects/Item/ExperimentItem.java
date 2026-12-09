@@ -1,30 +1,21 @@
 package linstezh.businessLogicObjects.Item;
 
-
-import linstezh.businessLogicObjects.Section.Section;
-
 public class ExperimentItem extends Item {
     private int id;
     private int baseItemID;
     private String memoryChunk;
     private String correctEvaluation;
 
-    public ExperimentItem(){}
-
-    public ExperimentItem(Item baseItem){
+    public ExperimentItem(int id, Item baseItem, String memoryChunk, String correctEvaluation) {
         super(baseItem.getID(), baseItem.getSection(), baseItem.getType(), baseItem.getPosition(), baseItem.getDisplayText(), baseItem.getAffectiveValue());
-    }
-
-    public ExperimentItem(int id, int baseItemID, Section section, ItemTypes type, int position, String displayText, String affectiveValue, String memoryChunk, String correctEvaluation) {
-        super(baseItemID, section, type, position, displayText, affectiveValue);
         this.id = id;
-        this.baseItemID = baseItemID;
+        this.baseItemID = baseItem.getID();
         this.memoryChunk = memoryChunk;
         this.correctEvaluation = correctEvaluation;
     }
 
     @Override
-    public int getID() {
+    public Integer getID() {
         return id;
     }
 

@@ -19,12 +19,11 @@ public class ExperimentItemMapper {
     }
 
     public static ExperimentItem fromDBO(ExperimentItemDBO itemDBO, Item baseItem){
-        ExperimentItem item = new ExperimentItem(baseItem);
-
-        item.setID(itemDBO.getID());
-        item.setMemoryChunk(itemDBO.getMemoryChunk());
-        item.setCorrectEvaluation(itemDBO.getCorrectEvaluation());
-
-        return item;
+        return new ExperimentItem(
+            itemDBO.getID(),
+            baseItem,
+            itemDBO.getMemoryChunk(),
+            itemDBO.getCorrectEvaluation()
+        );
     }
 }
