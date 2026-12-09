@@ -5,15 +5,13 @@ import linstezh.businessLogicObjects.Section.Section;
 import java.util.Date;
 
 public class Item implements ItemInterface, Comparable<ItemInterface> {
-    private int id;
+    private Integer id;
     private Section section;
     private ItemTypes type;
-    private int position;
+    private Integer position;
     private String displayText;
     private String affectiveValue;
     private Date displayDate;
-
-    public Item(){}
 
     public Item(int id, Section section, ItemTypes type, int position, String displayText, String affectiveValue){
         this.id = id;
@@ -24,7 +22,7 @@ public class Item implements ItemInterface, Comparable<ItemInterface> {
         this.affectiveValue = affectiveValue;
     }
 
-    public int getID() {
+    public Integer getID() {
         return id;
     }
 
@@ -48,7 +46,7 @@ public class Item implements ItemInterface, Comparable<ItemInterface> {
         this.type = type;
     }
 
-    public int getPosition() {
+    public Integer getPosition() {
         return position;
     }
 

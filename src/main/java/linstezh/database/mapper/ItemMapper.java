@@ -20,15 +20,13 @@ public class ItemMapper {
     }
 
     public static Item fromDBO(ItemDBO itemDBO, Section section){
-        Item item = new Item();
-
-        item.setID(itemDBO.getID());
-        item.setSection(section);
-        item.setType((itemDBO.getType()));
-        item.setPosition(itemDBO.getPosition());
-        item.setDisplayText(itemDBO.getDisplayText());
-        item.setAffectiveValue(itemDBO.getAffectiveValue());
-
-        return item;
+        return new Item(
+            itemDBO.getID(),
+            section,
+            itemDBO.getType(),
+            itemDBO.getPosition(),
+            itemDBO.getDisplayText(),
+            itemDBO.getAffectiveValue()
+        );
     }
 }
