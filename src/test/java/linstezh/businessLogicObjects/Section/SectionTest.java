@@ -37,7 +37,7 @@ public class SectionTest {
     }
 
     @Property
-    void createInitialisedItem(@ForAll Integer id, @ForAll("randomSectionType") SectionTypes type, @ForAll Integer pos, @ForAll String name){
+    void createInitialisedSection(@ForAll Integer id, @ForAll("randomSectionType") SectionTypes type, @ForAll Integer pos, @ForAll String name){
         Section newSection = new Section(id, exExperiment, type, pos, name);
         assertEquals(id, newSection.getID());
         assertEquals(exExperiment, newSection.getExperiment());

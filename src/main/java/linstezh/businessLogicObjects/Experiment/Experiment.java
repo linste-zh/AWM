@@ -47,7 +47,8 @@ public class Experiment {
     }
 
     public void setSections(List<SectionInterface> sections) {
-        this.sections = sections;
+        this.sections = new ArrayList<>();
+        this.sections.addAll(sections);
     }
 
     public void addSection(SectionInterface section){
