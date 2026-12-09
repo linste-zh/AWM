@@ -10,18 +10,11 @@ import java.util.List;
 
 public class Section implements SectionInterface, Comparable<SectionInterface> {
     private int id;
-
     private Experiment experiment;
-
     private SectionTypes type;
-
     private int position;
-
     private String name;
-
     private List<ItemInterface> items = new ArrayList<>();
-
-    public Section(){}
 
     public Section(int id, Experiment experiment, SectionTypes type, int position, String name){
         this.id = id;

@@ -22,7 +22,7 @@ import static org.mockito.Mockito.when;
 
 @PropertyDefaults(tries = 20)
 public class ItemTest {
-    private final Section exSection = new Section();
+    private final Section exSection = mock(Section.class);
     private Item exItem;
 
     @BeforeEach

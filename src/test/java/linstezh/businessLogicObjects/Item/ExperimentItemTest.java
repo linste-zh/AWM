@@ -8,11 +8,11 @@ import org.junit.jupiter.api.BeforeEach;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertNull;
+import static org.mockito.Mockito.mock;
 
 @PropertyDefaults(tries = 20)
 public class ExperimentItemTest {
-    private final Section exSection = new Section();
-    private final Item exBaseItem = new Item(1, exSection, ItemTypes.EXPERIMENT, 1, "txt", "val");
+    private final Item exBaseItem = new Item(1, mock(Section.class), ItemTypes.EXPERIMENT, 1, "txt", "val");
     private ExperimentItem exExpItem;
 
     @BeforeEach

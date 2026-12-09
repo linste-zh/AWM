@@ -21,14 +21,12 @@ public class SectionMapper {
     }
 
     public static Section fromDBO(SectionDBO sectionDBO, Experiment experiment) {
-        Section sect = new Section();
-
-        sect.setID(sectionDBO.getID());
-        sect.setExperiment(experiment);
-        sect.setPosition(sectionDBO.getPosition());
-        sect.setType(sectionDBO.getType());
-        sect.setName(sectionDBO.getName());
-
-        return sect;
+        return new Section(
+            sectionDBO.getID(),
+            experiment,
+            sectionDBO.getType(),
+            sectionDBO.getPosition(),
+            sectionDBO.getName()
+        );
     }
 }
