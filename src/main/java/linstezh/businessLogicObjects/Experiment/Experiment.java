@@ -20,11 +20,10 @@ public class Experiment {
     private int timerValue;
     private String expDirPath;
 
-    public Experiment(){}
-
-    public Experiment(int id, String name){
+    public Experiment(int id, String name, int timerValue){
         this.id = id;
         this.name = name;
+        this.timerValue = timerValue;
     }
 
     public int getID() {
@@ -87,14 +86,15 @@ public class Experiment {
         return expDirPath;
     }
 
+    //TODO: is this actually helpful? maybe let users set when creating expr and just use path from there, esp. if images saved in DB going forward
     private String createExpDir(){
-        String basePath = System.getProperty("user.home") + File.separator + "Documents" + File.separator + "AWM_Experiments"; //todo: not generalisable, find proper approach!
+        String basePath = System.getProperty("user.home") + File.separator + "Documents" + File.separator + "CARE_Experiments"; //todo: not generalisable, find proper approach!
 
         String dir = basePath + File.separator + name;
         Path dirPath = Path.of(dir);
 
         try{
-            Files.createDirectory(dirPath);
+            Files.createDirectories(dirPath);
         }catch(FileAlreadyExistsException e){
             return dir;
         }catch (IOException e) {

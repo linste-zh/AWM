@@ -16,12 +16,10 @@ public class ExperimentMapper {
     }
 
     public static Experiment fromDBO(ExperimentDBO experimentDBO) {
-        Experiment exp = new Experiment();
-
-        exp.setID(experimentDBO.getID());
-        exp.setName(experimentDBO.getName());
-        exp.setTimerValue(experimentDBO.getTimerValue());
-
-        return exp;
+        return new Experiment(
+            experimentDBO.getID(),
+            experimentDBO.getName(),
+            experimentDBO.getTimerValue()
+        );
     }
 }
