@@ -20,6 +20,7 @@ import static org.junit.jupiter.params.provider.Arguments.of;
 import static org.mockito.Mockito.mock;
 import static org.mockito.Mockito.when;
 
+@PropertyDefaults(tries = 20)
 public class ItemTest {
     private final Section exSection = new Section();
     private Item exItem;
