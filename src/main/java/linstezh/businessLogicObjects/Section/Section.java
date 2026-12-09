@@ -74,12 +74,12 @@ public class Section implements SectionInterface, Comparable<SectionInterface> {
 
     public List<ItemInterface> sortItems(){
         Collections.sort(items);
-
         return(items);
     }
 
     public void setItems(List<ItemInterface> items) {
-        this.items = items;
+        this.items = new ArrayList<>();
+        this.items.addAll(items);
     }
 
     public void addItem(ItemInterface item){
