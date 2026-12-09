@@ -1,7 +1,7 @@
 package linstezh.database.mapper;
 
-import linstezh.database.dbo.ExperimentDBO;
 import linstezh.businessLogicObjects.Experiment.Experiment;
+import linstezh.database.dbo.ExperimentDBO;
 
 /*
     Note: Sections need to be transformed and added to DB/extracted from DB separately

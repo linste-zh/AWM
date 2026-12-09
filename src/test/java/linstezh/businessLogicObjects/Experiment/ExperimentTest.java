@@ -3,7 +3,9 @@ package linstezh.businessLogicObjects.Experiment;
 import linstezh.businessLogicObjects.Section.Section;
 import linstezh.businessLogicObjects.Section.SectionInterface;
 import linstezh.businessLogicObjects.Section.SectionTypes;
-import net.jqwik.api.*;
+import net.jqwik.api.ForAll;
+import net.jqwik.api.Property;
+import net.jqwik.api.PropertyDefaults;
 import net.jqwik.api.constraints.IntRange;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
@@ -11,12 +13,7 @@ import org.junit.jupiter.params.ParameterizedTest;
 import org.junit.jupiter.params.provider.Arguments;
 import org.junit.jupiter.params.provider.MethodSource;
 import org.junit.jupiter.params.provider.ValueSource;
-import org.mockito.MockedStatic;
-import org.mockito.Mockito;
 
-import java.io.File;
-import java.nio.file.Files;
-import java.nio.file.Path;
 import java.util.ArrayList;
 import java.util.Collections;
 import java.util.List;
@@ -25,8 +22,8 @@ import java.util.stream.Stream;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 import static org.junit.jupiter.params.provider.Arguments.of;
-import static org.mockito.ArgumentMatchers.any;
-import static org.mockito.Mockito.*;
+import static org.mockito.Mockito.mock;
+import static org.mockito.Mockito.when;
 
 @PropertyDefaults(tries = 20)
 public class ExperimentTest {
@@ -67,7 +64,7 @@ public class ExperimentTest {
     }
 
     @Property
-    void getAndsetSections(@ForAll @IntRange(min = 0, max = 100) int n) {
+    void getAndsetSections(@ForAll @IntRange(max = 100) int n) {
         createExExperiment();
         List<SectionInterface> sections = new ArrayList<>();
         for(int x = 0; x < n; x++){

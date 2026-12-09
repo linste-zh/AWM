@@ -1,13 +1,13 @@
 package linstezh;
 
 import javafx.application.Application;
-import linstezh.database.DatabaseManager;
 import linstezh.businessLogicObjects.Experiment.Experiment;
+import linstezh.database.DatabaseManager;
 
 import java.util.List;
 
 public class Main{
-    public static void main(String[] args) throws Exception {
+    static void main(String[] args) throws Exception {
         DatabaseManager db = DatabaseManager.getInstance();
 
         db.initTables();

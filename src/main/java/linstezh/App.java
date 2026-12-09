@@ -9,9 +9,9 @@ import javafx.scene.control.Alert;
 import javafx.scene.control.ButtonType;
 import javafx.stage.Stage;
 import javafx.stage.WindowEvent;
+import linstezh.businessLogicObjects.Experiment.Experiment;
 import linstezh.database.DatabaseManager;
 import linstezh.executionManagers.ExperimentManager;
-import linstezh.businessLogicObjects.Experiment.Experiment;
 import linstezh.ui.controllers.RootController;
 
 import java.io.IOException;

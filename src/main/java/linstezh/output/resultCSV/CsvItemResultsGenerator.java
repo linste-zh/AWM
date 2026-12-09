@@ -1,10 +1,10 @@
 package linstezh.output.resultCSV;
 
-import linstezh.executionManagers.ExperimentManager;
 import linstezh.businessLogicObjects.Item.ExperimentItem;
 import linstezh.businessLogicObjects.Item.ItemInterface;
 import linstezh.businessLogicObjects.Item.ItemTypes;
 import linstezh.businessLogicObjects.Section.SectionInterface;
+import linstezh.executionManagers.ExperimentManager;
 
 import java.util.ArrayList;
 import java.util.List;
