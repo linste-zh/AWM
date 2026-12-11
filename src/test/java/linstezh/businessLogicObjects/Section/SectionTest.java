@@ -60,7 +60,7 @@ public class SectionTest {
     }
 
     @Test
-    void getAndSetSection() {
+    void getAndSetExperiment() {
         exSection.setExperiment(exExperiment);
         assertEquals(exExperiment, exSection.getExperiment());
     }
