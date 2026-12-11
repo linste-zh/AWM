@@ -23,7 +23,8 @@ public class SectionDBO implements DBO{
 
     public SectionDBO(){}
 
-    public SectionDBO(ExperimentDBO experimentID, SectionTypes type, int position, String name){
+    public SectionDBO(int id, ExperimentDBO experimentID, SectionTypes type, int position, String name){
+        this.id = id;
         this.type = type;
         this.experimentID = experimentID;
         this.position = position;
