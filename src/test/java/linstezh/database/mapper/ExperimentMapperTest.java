@@ -1,20 +1,12 @@
 package linstezh.database.mapper;
 
 import linstezh.businessLogicObjects.Experiment.Experiment;
-import linstezh.businessLogicObjects.Item.ExperimentItem;
-import linstezh.businessLogicObjects.Item.Item;
-import linstezh.businessLogicObjects.Item.ItemTypes;
-import linstezh.businessLogicObjects.Section.Section;
 import linstezh.database.dbo.ExperimentDBO;
-import linstezh.database.dbo.ExperimentItemDBO;
-import linstezh.database.dbo.ItemDBO;
 import net.jqwik.api.ForAll;
 import net.jqwik.api.Property;
 import net.jqwik.api.PropertyDefaults;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
-import static org.junit.jupiter.api.Assertions.assertNull;
-import static org.mockito.Mockito.mock;
 
 @PropertyDefaults(tries = 100)
 public class ExperimentMapperTest {

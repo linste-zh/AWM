@@ -1,6 +1,5 @@
 package linstezh.database.dbo;
 
-import linstezh.businessLogicObjects.Experiment.Experiment;
 import net.jqwik.api.ForAll;
 import net.jqwik.api.Property;
 import net.jqwik.api.PropertyDefaults;

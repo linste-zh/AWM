@@ -1,17 +1,15 @@
 package linstezh.database.mapper;
 
-import linstezh.businessLogicObjects.Item.ExperimentItem;
 import linstezh.businessLogicObjects.Item.Item;
 import linstezh.businessLogicObjects.Item.ItemTypes;
 import linstezh.businessLogicObjects.Section.Section;
-import linstezh.database.dbo.ExperimentItemDBO;
 import linstezh.database.dbo.ItemDBO;
 import linstezh.database.dbo.SectionDBO;
 import linstezh.exceptions.MapperForeignKeyMismatch;
 import net.jqwik.api.*;
 import org.junit.jupiter.api.Test;
 
-import static org.junit.jupiter.api.Assertions.*;
+import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertThrows;
 import static org.mockito.Mockito.mock;
 import static org.mockito.Mockito.when;

@@ -2,7 +2,6 @@ package linstezh.database.dbo;
 
 import com.j256.ormlite.field.DatabaseField;
 import com.j256.ormlite.table.DatabaseTable;
-import linstezh.businessLogicObjects.Experiment.Experiment;
 
 @DatabaseTable(tableName = "experiments")
 public class ExperimentDBO implements DBO {

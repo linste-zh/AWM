@@ -1,12 +1,9 @@
 package linstezh.database.mapper;
 
 import linstezh.businessLogicObjects.Experiment.Experiment;
-import linstezh.businessLogicObjects.Item.Item;
-import linstezh.businessLogicObjects.Item.ItemTypes;
 import linstezh.businessLogicObjects.Section.Section;
 import linstezh.businessLogicObjects.Section.SectionTypes;
 import linstezh.database.dbo.ExperimentDBO;
-import linstezh.database.dbo.ItemDBO;
 import linstezh.database.dbo.SectionDBO;
 import linstezh.exceptions.MapperForeignKeyMismatch;
 import net.jqwik.api.*;
