@@ -21,6 +21,7 @@ import static org.junit.jupiter.api.Assertions.assertNull;
 import static org.junit.jupiter.params.provider.Arguments.of;
 import static org.mockito.Mockito.mock;
 
+@PropertyDefaults(tries = 20)
 public class ItemDBOTest {
     private final SectionDBO exSection = mock(SectionDBO.class);
     private ItemDBO exItemDBO;

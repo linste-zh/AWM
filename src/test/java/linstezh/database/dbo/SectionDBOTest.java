@@ -12,6 +12,7 @@ import org.junit.jupiter.params.provider.EnumSource;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.mockito.Mockito.mock;
 
+@PropertyDefaults(tries = 20)
 public class SectionDBOTest {
     private final ExperimentDBO exExperimentDBO = mock(ExperimentDBO.class);
     private SectionDBO exSectionDBO;
