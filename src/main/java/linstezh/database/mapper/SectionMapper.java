@@ -14,7 +14,7 @@ import java.util.Objects;
 public class SectionMapper {
     public static SectionDBO toDBO(Section section, ExperimentDBO experiment){
         if(!Objects.equals(section.getExperimentID(), experiment.getID())){
-            throw new MapperForeignKeyMismatch("ID of section's experiment != ID of experimentDBO");
+            throw new MapperForeignKeyMismatch("ID of sections's experiment (" + section.getExperimentID() + ") != ID of experimentDBO (" + experiment.getID() + ")");
         }
         SectionDBO dbo = new SectionDBO();
 
@@ -29,7 +29,7 @@ public class SectionMapper {
 
     public static Section fromDBO(SectionDBO sectionDBO, Experiment experiment) {
         if(!Objects.equals(sectionDBO.getExperimentID(), experiment.getID())){
-            throw new MapperForeignKeyMismatch("ID of sectionDBO's experiment != ID of experiment");
+            throw new MapperForeignKeyMismatch("ID of sectionDBO's experiment (" + sectionDBO.getExperimentID() + ") != ID of experiment (" + experiment.getID() + ")");
         }
         return new Section(
             sectionDBO.getID(),

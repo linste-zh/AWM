@@ -12,7 +12,7 @@ import java.util.Objects;
 public class ExperimentItemMapper {
     public static ExperimentItemDBO toDBO(ExperimentItem item, ItemDBO baseItem){
         if(!Objects.equals(item.getBaseItemID(), baseItem.getID())){
-            throw new MapperForeignKeyMismatch("ID of experimentItem's baseItem != ID of baseItemDBO");
+            throw new MapperForeignKeyMismatch("ID of experimentItem's baseItem (" + item.getBaseItemID() + ") != ID of baseItemDBO (" + baseItem.getID() + ")");
         }
 
         ExperimentItemDBO dbo = new ExperimentItemDBO();
@@ -27,7 +27,7 @@ public class ExperimentItemMapper {
 
     public static ExperimentItem fromDBO(ExperimentItemDBO itemDBO, Item baseItem){
         if(!Objects.equals(itemDBO.getBaseItemID(), baseItem.getID())){
-            throw new MapperForeignKeyMismatch("ID of experimentItemDBO's baseItem != ID of baseItem");
+            throw new MapperForeignKeyMismatch("ID of experimentItemDBO's baseItem (" + itemDBO.getBaseItemID() + ") != ID of baseItem (" + baseItem.getID() + ")");
         }
 
         return new ExperimentItem(

@@ -15,7 +15,7 @@ import java.util.Objects;
 public class ItemMapper {
     public static ItemDBO toDBO(ItemInterface item, SectionDBO section){
         if(!Objects.equals(item.getSectionID(), section.getID())){
-            throw new MapperForeignKeyMismatch("ID of item's section != ID of sectionDBO");
+            throw new MapperForeignKeyMismatch("ID of item's section (" + item.getSectionID() + ") != ID of sectionDBO (" + section.getID() + ")");
         }
 
         ItemDBO dbo = new ItemDBO();
@@ -32,7 +32,7 @@ public class ItemMapper {
 
     public static Item fromDBO(ItemDBO itemDBO, Section section){
         if(!Objects.equals(itemDBO.getSectionID(), section.getID())){
-            throw new MapperForeignKeyMismatch("ID of itemDBO's section != ID of section");
+            throw new MapperForeignKeyMismatch("ID of itemDBO's section (" + itemDBO.getSection() + ") != ID of section (" + section.getID() + ")");
         }
 
         return new Item(
