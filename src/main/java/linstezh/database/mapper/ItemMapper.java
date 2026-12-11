@@ -4,13 +4,17 @@ import linstezh.businessLogicObjects.Item.Item;
 import linstezh.businessLogicObjects.Item.ItemInterface;
 import linstezh.businessLogicObjects.Section.Section;
 import linstezh.database.dbo.ItemDBO;
+import linstezh.database.dbo.SectionDBO;
 
+/*
+    Note: Experiment Items must be further processed
+ */
 public class ItemMapper {
-    public static ItemDBO toDBO(ItemInterface item){
+    public static ItemDBO toDBO(ItemInterface item, SectionDBO section){
         ItemDBO dbo = new ItemDBO();
 
         dbo.setID(item.getID());
-        dbo.setSectionID(SectionMapper.toDBO(item.getSection()));
+        dbo.setSectionID(section);
         dbo.setType((item.getType()));
         dbo.setPosition(item.getPosition());
         dbo.setDisplayText(item.getDisplayText());
