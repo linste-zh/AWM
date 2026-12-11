@@ -11,6 +11,7 @@ import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.params.ParameterizedTest;
 import org.junit.jupiter.params.provider.Arguments;
+import org.junit.jupiter.params.provider.EnumSource;
 import org.junit.jupiter.params.provider.MethodSource;
 import org.junit.jupiter.params.provider.ValueSource;
 
@@ -35,7 +36,7 @@ public class SectionTest {
         exSection = new Section(1, exExperiment, SectionTypes.EXPERIMENT, 1, "name");
     }
 
-    @Property
+    @Property(tries = 1000)
     void createInitialisedSection(@ForAll Integer id, @ForAll("randomSectionType") SectionTypes type, @ForAll Integer pos, @ForAll String name){
         Section newSection = new Section(id, exExperiment, type, pos, name);
         assertEquals(id, newSection.getID());
@@ -48,7 +49,7 @@ public class SectionTest {
 
     @Provide
     Arbitrary<?> randomSectionType() {
-        return Arbitraries.of(SectionTypes.START, SectionTypes.TRIAL, SectionTypes.EXPERIMENT, SectionTypes.EXPERIMENT);
+        return Arbitraries.of(SectionTypes.values());
     }
 
     @Property
@@ -65,20 +66,10 @@ public class SectionTest {
     }
 
     @ParameterizedTest
-    @MethodSource("sectionTypes")
+    @EnumSource(SectionTypes.class)
     void getAndSetType(SectionTypes type) {
         exSection.setType(type);
         assertEquals(type, exSection.getType());
-    }
-
-    @ValueSource
-    static Stream<Arguments> sectionTypes() {
-        return Stream.of(
-                of(SectionTypes.START),
-                of(SectionTypes.TRIAL),
-                of(SectionTypes.EXPERIMENT),
-                of(SectionTypes.END)
-        );
     }
 
     @Property

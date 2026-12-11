@@ -20,7 +20,7 @@ public class ExperimentItemTest {
         exExpItem = new ExperimentItem(2, exBaseItem, "chunk", "eval");
     }
 
-    @Property
+    @Property(tries = 1000)
     void createInitialisedItem(@ForAll Integer id, @ForAll String chunk, @ForAll String eval){
         ExperimentItem expItem = new ExperimentItem(id, exBaseItem, chunk, eval);
         assertEquals(id, expItem.getID());

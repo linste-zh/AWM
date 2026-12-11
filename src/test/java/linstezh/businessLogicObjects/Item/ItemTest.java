@@ -8,6 +8,7 @@ import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.params.ParameterizedTest;
 import org.junit.jupiter.params.provider.Arguments;
+import org.junit.jupiter.params.provider.EnumSource;
 import org.junit.jupiter.params.provider.MethodSource;
 import org.junit.jupiter.params.provider.ValueSource;
 
@@ -30,7 +31,7 @@ public class ItemTest {
         exItem = new Item(1, exSection, ItemTypes.INFORMATION, 1, "txt", "val");
     }
 
-    @Property
+    @Property(tries = 1000)
     void createInitialisedItem(@ForAll Integer id, @ForAll("randomItemType") ItemTypes type, @ForAll Integer pos, @ForAll String txt, @ForAll String val){
         Item newItem = new Item(id, exSection, type, pos, txt, val);
         assertEquals(id, newItem.getID());
@@ -44,7 +45,7 @@ public class ItemTest {
 
     @Provide
     Arbitrary<?> randomItemType() {
-        return Arbitraries.of(ItemTypes.INFORMATION, ItemTypes.EXPERIMENT, ItemTypes.DISTRACTOR_IMG, ItemTypes.DISTRACTOR_TXT);
+        return Arbitraries.of(ItemTypes.values());
     }
 
     @Property
@@ -61,20 +62,10 @@ public class ItemTest {
     }
 
     @ParameterizedTest
-    @MethodSource("itemTypes")
+    @EnumSource(ItemTypes.class)
     void getAndSetType(ItemTypes type) {
         exItem.setType(type);
         assertEquals(type, exItem.getType());
-    }
-
-    @ValueSource
-    static Stream<Arguments> itemTypes() {
-        return Stream.of(
-                of(ItemTypes.INFORMATION),
-                of(ItemTypes.DISTRACTOR_IMG),
-                of(ItemTypes.DISTRACTOR_TXT),
-                of(ItemTypes.EXPERIMENT)
-        );
     }
 
     @Property

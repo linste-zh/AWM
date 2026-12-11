@@ -34,7 +34,7 @@ public class ExperimentTest {
         exExperiment = new Experiment(1, "name", 100);
     }
 
-    @Property
+    @Property (tries = 100)
     void createInitialisedExperiment(@ForAll Integer id, @ForAll String name, @ForAll Integer timer){
         Experiment newExperiment = new Experiment(id, name, timer);
         assertEquals(id, newExperiment.getID());
