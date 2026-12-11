@@ -23,12 +23,6 @@ public class ExperimentDBO implements DBO {
         this.timerValue = timerValue;
     }
 
-    public ExperimentDBO(Experiment experiment){
-        this.id = experiment.getID();
-        this.name = experiment.getName();
-        this.timerValue = experiment.getTimerValue();
-    }
-
     public int getID() {
         return id;
     }

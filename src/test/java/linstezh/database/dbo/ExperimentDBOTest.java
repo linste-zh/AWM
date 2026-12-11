@@ -26,15 +26,6 @@ public class ExperimentDBOTest {
     }
 
     @Property
-    void createDBOFromExperiment(@ForAll Integer id, @ForAll String name, @ForAll Integer timer){
-        Experiment experiment = new Experiment(id, name, timer);
-        ExperimentDBO newExperimentDBO = new ExperimentDBO(experiment);
-        assertEquals(id, newExperimentDBO.getID());
-        assertEquals(name, newExperimentDBO.getName());
-        assertEquals(timer, newExperimentDBO.getTimerValue());
-    }
-
-    @Property
     void getAndSetId(@ForAll Integer id) {
         createEmptyExExperimentDBO();
         exExperimentDBO.setID(id);
