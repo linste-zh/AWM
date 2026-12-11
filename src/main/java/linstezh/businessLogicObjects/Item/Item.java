@@ -38,6 +38,10 @@ public class Item implements ItemInterface, Comparable<ItemInterface> {
         return this.section;
     }
 
+    public Integer getSectionID(){
+        return this.section.getID();
+    }
+
     public ItemTypes getType() {
         return type;
     }

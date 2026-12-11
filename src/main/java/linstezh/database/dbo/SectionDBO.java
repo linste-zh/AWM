@@ -39,11 +39,15 @@ public class SectionDBO implements DBO{
         this.id = id;
     }
 
-    public ExperimentDBO getExperimentID() {
+    public ExperimentDBO getExperiment() {
         return experimentID;
     }
 
-    public void setExperimentID(ExperimentDBO experimentID) {
+    public Integer getExperimentID() {
+        return experimentID.getID();
+    }
+
+    public void setExperiment(ExperimentDBO experimentID) {
         this.experimentID = experimentID;
     }
 

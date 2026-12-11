@@ -1,24 +1,14 @@
 package linstezh.database.dbo;
 
-import linstezh.businessLogicObjects.Item.Item;
 import linstezh.businessLogicObjects.Item.ItemTypes;
-import linstezh.businessLogicObjects.Section.Section;
 import linstezh.businessLogicObjects.Section.SectionTypes;
 import net.jqwik.api.*;
 import org.junit.jupiter.api.BeforeEach;
-import org.junit.jupiter.api.Test;
 import org.junit.jupiter.params.ParameterizedTest;
-import org.junit.jupiter.params.provider.Arguments;
 import org.junit.jupiter.params.provider.EnumSource;
-import org.junit.jupiter.params.provider.MethodSource;
-import org.junit.jupiter.params.provider.ValueSource;
-
-import java.util.Date;
-import java.util.stream.Stream;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertNull;
-import static org.junit.jupiter.params.provider.Arguments.of;
 import static org.mockito.Mockito.mock;
 
 @PropertyDefaults(tries = 20)
@@ -35,7 +25,7 @@ public class ItemDBOTest {
     void createInitialisedItemDBO(@ForAll Integer id, @ForAll("randomItemType") ItemTypes type, @ForAll Integer pos, @ForAll String txt, @ForAll String val){
         ItemDBO newItemDBO = new ItemDBO(id, exSection, type, pos, txt, val);
         assertEquals(id, newItemDBO.getID());
-        assertEquals(exSection, newItemDBO.getSectionID());
+        assertEquals(exSection, newItemDBO.getSection());
         assertEquals(type, newItemDBO.getType());
         assertEquals(pos, newItemDBO.getPosition());
         assertEquals(txt, newItemDBO.getDisplayText());
@@ -58,8 +48,8 @@ public class ItemDBOTest {
     void getAndSetSectionID(@ForAll Integer id) {
         createExItemDBO();
         SectionDBO newSection = new SectionDBO(id, mock(ExperimentDBO.class), SectionTypes.EXPERIMENT, 1, "name");
-        exItemDBO.setSectionID(newSection);
-        assertEquals(newSection, exItemDBO.getSectionID());
+        exItemDBO.setSection(newSection);
+        assertEquals(newSection, exItemDBO.getSection());
     }
 
     @ParameterizedTest

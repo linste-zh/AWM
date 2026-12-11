@@ -34,11 +34,14 @@ public class ExperimentItemDBO implements DBO{
         this.id = id;
     }
 
-    public ItemDBO getBaseItemID() {
+    public ItemDBO getBaseItem() {
         return baseItemID;
     }
+    public Integer getBaseItemID() {
+        return baseItemID.getID();
+    }
 
-    public void setBaseItemID(ItemDBO baseItemID) {
+    public void setBaseItem(ItemDBO baseItemID) {
         this.baseItemID = baseItemID;
     }
 

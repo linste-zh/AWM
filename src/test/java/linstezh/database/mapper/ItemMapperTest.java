@@ -21,7 +21,7 @@ public class ItemMapperTest {
         ItemDBO itemDBO = ItemMapper.toDBO(item, exSection);
 
         assertEquals(id, itemDBO.getID());
-        assertEquals(exSection, itemDBO.getSectionID());
+        assertEquals(exSection, itemDBO.getSection());
         assertEquals(type, itemDBO.getType());
         assertEquals(pos, itemDBO.getPosition());
         assertEquals(txt, itemDBO.getDisplayText());

@@ -1,9 +1,6 @@
 package linstezh.database.dbo;
 
-import linstezh.businessLogicObjects.Item.ExperimentItem;
-import linstezh.businessLogicObjects.Item.Item;
 import linstezh.businessLogicObjects.Item.ItemTypes;
-import linstezh.businessLogicObjects.Section.Section;
 import net.jqwik.api.ForAll;
 import net.jqwik.api.Property;
 import net.jqwik.api.PropertyDefaults;
@@ -27,7 +24,7 @@ public class ExperimentItemDBOTest {
     void createInitialisedItemDBO(@ForAll Integer id, @ForAll String chunk, @ForAll String eval){
         ExperimentItemDBO expItemDBO = new ExperimentItemDBO(id, exBaseItemDBO, chunk, eval);
         assertEquals(id, expItemDBO.getID());
-        assertEquals(exBaseItemDBO, expItemDBO.getBaseItemID());
+        assertEquals(exBaseItemDBO, expItemDBO.getBaseItem());
         assertEquals(chunk, expItemDBO.getMemoryChunk());
         assertEquals(eval, expItemDBO.getCorrectEvaluation());
     }
@@ -40,11 +37,11 @@ public class ExperimentItemDBOTest {
     }
 
     @Property
-    void getAndSetBaseItemId(@ForAll Integer id) {
+    void getAndSetBaseItem(@ForAll Integer id) {
         ItemDBO newBaseItemDBO = new ItemDBO(id, mock(SectionDBO.class), ItemTypes.EXPERIMENT, 1, "txt", "val");
         createExExpItemDBO();
-        exExpItemDBO.setBaseItemID(newBaseItemDBO);
-        assertEquals(newBaseItemDBO, exExpItemDBO.getBaseItemID());
+        exExpItemDBO.setBaseItem(newBaseItemDBO);
+        assertEquals(newBaseItemDBO, exExpItemDBO.getBaseItem());
     }
 
     @Property

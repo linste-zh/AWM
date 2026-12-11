@@ -5,16 +5,23 @@ import linstezh.businessLogicObjects.Item.ItemInterface;
 import linstezh.businessLogicObjects.Section.Section;
 import linstezh.database.dbo.ItemDBO;
 import linstezh.database.dbo.SectionDBO;
+import linstezh.exceptions.MapperForeignKeyMismatch;
+
+import java.util.Objects;
 
 /*
     Note: Experiment Items must be further processed
  */
 public class ItemMapper {
     public static ItemDBO toDBO(ItemInterface item, SectionDBO section){
+        if(!Objects.equals(item.getSectionID(), section.getID())){
+            throw new MapperForeignKeyMismatch("ID of item's section != ID of sectionDBO");
+        }
+
         ItemDBO dbo = new ItemDBO();
 
         dbo.setID(item.getID());
-        dbo.setSectionID(section);
+        dbo.setSection(section);
         dbo.setType((item.getType()));
         dbo.setPosition(item.getPosition());
         dbo.setDisplayText(item.getDisplayText());
@@ -24,6 +31,10 @@ public class ItemMapper {
     }
 
     public static Item fromDBO(ItemDBO itemDBO, Section section){
+        if(!Objects.equals(itemDBO.getSectionID(), section.getID())){
+            throw new MapperForeignKeyMismatch("ID of itemDBO's section != ID of section");
+        }
+
         return new Item(
             itemDBO.getID(),
             section,

@@ -1,11 +1,8 @@
 package linstezh.database.dbo;
 
-import linstezh.businessLogicObjects.Experiment.Experiment;
-import linstezh.businessLogicObjects.Section.Section;
 import linstezh.businessLogicObjects.Section.SectionTypes;
 import net.jqwik.api.*;
 import org.junit.jupiter.api.BeforeEach;
-import org.junit.jupiter.api.Test;
 import org.junit.jupiter.params.ParameterizedTest;
 import org.junit.jupiter.params.provider.EnumSource;
 
@@ -26,7 +23,7 @@ public class SectionDBOTest {
     void createInitialisedSectionDBO(@ForAll Integer id, @ForAll("randomSectionType") SectionTypes type, @ForAll Integer pos, @ForAll String name){
         SectionDBO newSectionDBO = new SectionDBO(id, exExperimentDBO, type, pos, name);
         assertEquals(id, newSectionDBO.getID());
-        assertEquals(exExperimentDBO, newSectionDBO.getExperimentID());
+        assertEquals(exExperimentDBO, newSectionDBO.getExperiment());
         assertEquals(type, newSectionDBO.getType());
         assertEquals(pos, newSectionDBO.getPosition());
         assertEquals(name, newSectionDBO.getName());
@@ -48,8 +45,8 @@ public class SectionDBOTest {
     void getAndSetExperimentDBO(@ForAll Integer id) {
         createExSectionDBO();
         ExperimentDBO newExperimentDBO = new ExperimentDBO(id, "name", 1000);
-        exSectionDBO.setExperimentID(newExperimentDBO);
-        assertEquals(newExperimentDBO, exSectionDBO.getExperimentID());
+        exSectionDBO.setExperiment(newExperimentDBO);
+        assertEquals(newExperimentDBO, exSectionDBO.getExperiment());
     }
 
     @ParameterizedTest

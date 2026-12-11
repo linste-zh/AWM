@@ -43,11 +43,15 @@ public class ItemDBO implements DBO{
         this.id = id;
     }
 
-    public SectionDBO getSectionID() {
+    public SectionDBO getSection() {
         return sectionID;
     }
 
-    public void setSectionID(SectionDBO sectionID) {
+    public Integer getSectionID() {
+        return sectionID.getID();
+    }
+
+    public void setSection(SectionDBO sectionID) {
         this.sectionID = sectionID;
     }
 

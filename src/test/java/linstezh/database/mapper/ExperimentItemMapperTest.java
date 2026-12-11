@@ -6,7 +6,6 @@ import linstezh.businessLogicObjects.Item.ItemTypes;
 import linstezh.businessLogicObjects.Section.Section;
 import linstezh.database.dbo.ExperimentItemDBO;
 import linstezh.database.dbo.ItemDBO;
-import linstezh.database.dbo.SectionDBO;
 import net.jqwik.api.ForAll;
 import net.jqwik.api.Property;
 import net.jqwik.api.PropertyDefaults;
@@ -24,7 +23,7 @@ public class ExperimentItemMapperTest {
         ExperimentItemDBO expItemDBO = ExperimentItemMapper.toDBO(expItem, exBaseItemDBO);
 
         assertEquals(id, expItemDBO.getID());
-        assertEquals(exBaseItemDBO, expItemDBO.getBaseItemID());
+        assertEquals(exBaseItemDBO, expItemDBO.getBaseItem());
         assertEquals(chunk, expItemDBO.getMemoryChunk());
         assertEquals(eval, expItemDBO.getCorrectEvaluation());
     }
