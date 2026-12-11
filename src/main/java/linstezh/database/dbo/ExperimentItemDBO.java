@@ -19,7 +19,8 @@ public class ExperimentItemDBO implements DBO{
 
     public ExperimentItemDBO(){}
 
-    public ExperimentItemDBO(ItemDBO baseItemID, String memoryChunk, String correctEvaluation){
+    public ExperimentItemDBO(int id, ItemDBO baseItemID, String memoryChunk, String correctEvaluation){
+        this.id = id;
         this.baseItemID = baseItemID;
         this.memoryChunk = memoryChunk;
         this.correctEvaluation = correctEvaluation;

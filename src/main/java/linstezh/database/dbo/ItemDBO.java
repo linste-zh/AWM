@@ -26,7 +26,8 @@ public class ItemDBO implements DBO{
 
     public ItemDBO(){}
 
-    public ItemDBO(SectionDBO sectionID, ItemTypes type, int position, String displayText, String affectiveValue){
+    public ItemDBO(int id, SectionDBO sectionID, ItemTypes type, int position, String displayText, String affectiveValue){
+        this.id = id;
         this.sectionID = sectionID;
         this.type = type;
         this.position = position;
