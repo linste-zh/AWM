@@ -34,5 +34,6 @@ public class ExperimentMapperTest {
         assertEquals(id, exp.getID());
         assertEquals(name, exp.getName());
         assertEquals(timer, exp.getTimerValue());
+        assertEquals(0, exp.getSections().size());
     }
 }
