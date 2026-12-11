@@ -13,6 +13,8 @@ module linstezh {
 
     exports linstezh;  // your main package
     exports linstezh.database.dbo;
+    exports linstezh.businessLogicObjects.Item;
+    exports linstezh.businessLogicObjects.Section;
     opens linstezh.database;
     opens linstezh.database.dbo;
     opens linstezh.database.dao;
